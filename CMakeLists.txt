@@ -1,24 +1,28 @@
 cmake_minimum_required(VERSION 3.13)
 
-# Definições de Placa e Plataforma
-set(PICO_BOARD pico2_w CACHE STRING "Board type")
-set(PICO_PLATFORM rp2350 CACHE STRING "Platform type")
+set(PICO_BOARD pico_w CACHE STRING "Board type")
+set(PICO_PLATFORM rp2040 CACHE STRING "Platform type")
 
 include(pico_sdk_import.cmake)
 
-project(Embarcatech WatchDogTimer C CXX ASM)
+project(Embarcatech_WatchDogTimer C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
 pico_sdk_init()
 
-add_executable(Embarcatech WatchDogTimer main.c)
+add_executable(${PROJECT_NAME} main.c)
 
-# Configuração de Saída USB/UART
-pico_enable_stdio_usb(Embarcatech WatchDogTimer 1)
-pico_enable_stdio_uart(Embarcatech WatchDogTimer 0)
+pico_enable_stdio_usb(${PROJECT_NAME} 1)
+pico_enable_stdio_uart(${PROJECT_NAME} 0)
 
-target_link_libraries(Embarcatech WatchDogTimer pico_stdlib)
+target_link_libraries(${PROJECT_NAME}
+                      pico_stdlib
+                      hardware_i2c
+                      hardware_watchdog)
 
-# Gera arquivos .uf2, .hex, etc.
-pico_add_extra_outputs(Embarcatech WatchDogTimer)
+                    target_include_directories(${PROJECT_NAME} PRIVATE
+        ${CMAKE_CURRENT_LIST_DIR}
+)
+
+pico_add_extra_outputs(${PROJECT_NAME})

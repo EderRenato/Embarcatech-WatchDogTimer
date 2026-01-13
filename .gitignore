@@ -5,3 +5,4 @@
 *.hex
 *.bin
 *.map
+pico_sdk_import.cmake
